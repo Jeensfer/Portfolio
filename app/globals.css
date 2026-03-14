@@ -1,0 +1,93 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #0a0a0f; }
+::-webkit-scrollbar-thumb { background: #00d4ff44; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #00d4ff88; }
+
+/* Selection */
+::selection { background: #00d4ff33; color: #00d4ff; }
+
+/* Smooth scroll offset for sticky nav */
+html { scroll-padding-top: 80px; }
+
+/* Global link style */
+a { color: inherit; text-decoration: none; }
+
+/* Glow utility */
+.glow-blue { box-shadow: 0 0 20px #00d4ff44, 0 0 60px #00d4ff22; }
+.glow-purple { box-shadow: 0 0 20px #a855f744, 0 0 60px #a855f722; }
+.text-glow { text-shadow: 0 0 20px #00d4ff88; }
+
+/* Glass card */
+.glass {
+  background: rgba(17, 17, 32, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(0, 212, 255, 0.12);
+}
+
+/* Cyber border animated */
+.cyber-border {
+  position: relative;
+}
+.cyber-border::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, #00d4ff44, transparent 40%, #a855f744 100%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Typewriter cursor */
+.typewriter-cursor::after {
+  content: '_';
+  animation: blink 1s step-end infinite;
+  color: #00d4ff;
+}
+
+/* Scan line effect */
+.scanlines {
+  position: relative;
+  overflow: hidden;
+}
+.scanlines::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.08) 2px,
+    rgba(0, 0, 0, 0.08) 4px
+  );
+  pointer-events: none;
+}
+
+/* Category badge glow variants */
+.badge-cv     { color: #00d4ff; border-color: #00d4ff33; background: #00d4ff0d; }
+.badge-genai  { color: #a855f7; border-color: #a855f733; background: #a855f70d; }
+.badge-data   { color: #39ff14; border-color: #39ff1433; background: #39ff140d; }
+
+/* Skill bar */
+.skill-bar {
+  height: 4px;
+  border-radius: 2px;
+  background: #1e1e3a;
+  overflow: hidden;
+}
+.skill-bar-fill {
+  height: 100%;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #00d4ff, #a855f7);
+  transition: width 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
